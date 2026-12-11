@@ -15,7 +15,7 @@ def home(): return "Yoyo Bloomberg Bot is FULLY Operational"
 def run_flask(): app.run(host='0.0.0.0', port=8000)
 
 # --- חיבור למסד הנתונים Supabase ---
-DATABASE_URL = "postgresql://postgres:Yoyov130113!@db.ouuieanhljwxiqlljwtv.supabase.co:5432/postgres"
+DATABASE_URL = os.environ.get("DATABASE_URL", "").strip()
 
 def db_execute(query, params):
     try:
